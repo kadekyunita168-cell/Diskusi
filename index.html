@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bale Suara — Papan Pendapat Anonim Bali</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel Decorative, Plus Jakarta Sans & Patrick Hand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for subtle UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bali: ['"Cinzel Decorative"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            note: ['"Patrick Hand"', 'cursive'],
+          },
+          colors: {
+            bali: {
+              gold: '#D4AF37',
+              goldLight: '#F3E5AB',
+              goldDark: '#996515',
+              sandstone: '#E6DEC8',
+              wood: '#3E2723',
+              woodDark: '#261714',
+              terracotta: '#B84A39',
+              pandan: '#4A7C59',
+              sea: '#2E6F73',
+              kunyit: '#EAB308',
+              cream: '#FAF6EE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom CSS untuk Tekstur Anyaman Bambu (Gedeg), Kain Poleng & Sticky Notes */
+    body {
+      background-color: #DFD5C0;
+      /* Pola tekstur anyaman gedeg / batu paras lembut */
+      background-image:
+        radial-gradient(rgba(153, 101, 21, 0.08) 1px, transparent 0),
+        linear-gradient(45deg, rgba(62, 39, 35, 0.03) 25%, transparent 25%, transparent 75%, rgba(62, 39, 35, 0.03) 75%, rgba(62, 39, 35, 0.03)),
+        linear-gradient(-45deg, rgba(62, 39, 35, 0.03) 25%, transparent 25%, transparent 75%, rgba(62, 39, 35, 0.03) 75%, rgba(62, 39, 35, 0.03));
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      color: #261714;
+      overflow-x: hidden;
+    }
+
+    /* Pola Kain Poleng (Hitam-Putih-Abu) Tradisional Bali */
+    .poleng-border {
+      height: 12px;
+      width: 100%;
+      background-color: #f5f5f4;
+      background-image:
+        linear-gradient(45deg, #1c1917 25%, transparent 25%),
+        linear-gradient(-45deg, #1c1917 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1c1917 75%),
+        linear-gradient(-45deg, transparent 75%, #1c1917 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      border-top: 2px solid #D4AF37;
+      border-bottom: 2px solid #D4AF37;
+    }
+
+    /* Tekstur Kayu Ukir Gelap untuk Header */
+    .bali-header-bg {
+      background: linear-gradient(135deg, #2A1915 0%, #3E2723 50%, #241410 100%);
+      box-shadow: 0 10px 30px -5px rgba(38, 23, 20, 0.45);
+    }
+
+    /* Efek Kertas Sticky Note & Lipatan Sudut */
+    .sticky-note {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      box-shadow:
+        0 4px 6px -1px rgba(38, 23, 20, 0.14),
+        0 10px 18px -4px rgba(38, 23, 20, 0.18),
+        inset 0 0 30px rgba(255, 255, 255, 0.25);
+    }
+
+    .sticky-note:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      z-index: 30;
+      box-shadow:
+        0 20px 28px -6px rgba(38, 23, 20, 0.25),
+        0 8px 12px -4px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Selotip / Washi Tape Bali di atas Sticky Note */
+    .bali-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 78px;
+      height: 22px;
+      background: rgba(212, 175, 55, 0.42);
+      border-left: 1px dashed rgba(153, 101, 21, 0.4);
+      border-right: 1px dashed rgba(153, 101, 21, 0.4);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Animasi muncul untuk catatan baru */
+    @keyframes notePopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-note-in {
+      animation: notePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6DEC8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #996515;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-bali-gold selection:text-bali-woodDark">
+
+  <!-- HEADER BALI DENGAN ORNAMEN CANDI BENTAR & UKIRAN -->
+  <header class="bali-header-bg text-bali-cream relative overflow-hidden">
+    <!-- Latar Siluet Ukiran Bali Halus -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none flex justify-between items-center px-4">
+      <!-- Candi Bentar Kiri SVG -->
+      <svg class="h-44 w-auto text-bali-gold fill-current" viewBox="0 0 120 200">
+        <path d="M10,195 L110,195 L110,175 L95,175 L95,155 L85,155 L85,130 L72,130 L72,105 L60,105 L60,80 L48,80 L48,55 L36,55 L36,30 L24,30 L24,10 L10,10 Z" />
+      </svg>
+      <!-- Mandala / Bunga Teratai Tengah SVG -->
+      <svg class="h-52 w-52 text-bali-gold fill-current hidden md:block" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="12" />
+        <path d="M50 5 C58 25, 58 35, 50 45 C42 35, 42 25, 50 5 Z" />
+        <path d="M50 95 C58 75, 58 65, 50 55 C42 65, 42 75, 50 95 Z" />
+        <path d="M5 50 C25 58, 35 58, 45 50 C35 42, 25 42, 5 50 Z" />
+        <path d="M95 50 C75 58, 65 58, 55 50 C65 42, 75 42, 95 50 Z" />
+        <path d="M18 18 C34 26, 40 32, 46 46 C32 40, 26 34, 18 18 Z" />
+        <path d="M82 82 C66 74, 60 68, 54 54 C68 60, 74 66, 82 82 Z" />
+        <path d="M82 18 C74 34, 68 40, 54 46 C60 32, 66 26, 82 18 Z" />
+        <path d="M18 82 C26 66, 32 60, 46 54 C40 68, 34 74, 18 82 Z" />
+      </svg>
+      <!-- Candi Bentar Kanan SVG -->
+      <svg class="h-44 w-auto text-bali-gold fill-current transform scale-x-[-1]" viewBox="0 0 120 200">
+        <path d="M10,195 L110,195 L110,175 L95,175 L95,155 L85,155 L85,130 L72,130 L72,105 L60,105 L60,80 L48,80 L48,55 L36,55 L36,30 L24,30 L24,10 L10,10 Z" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 relative z-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Judul & Filosofi -->
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bali-gold/15 border border-bali-gold/40 text-bali-goldLight text-xs font-medium tracking-wider uppercase mb-2">
+            <span>ॐ Swastiastu</span>
+            <span>•</span>
+            <span>Tanpa Batas & Tanpa Nama</span>
+          </div>
+          <h1 class="font-bali text-3xl sm:text-4xl lg:text-5xl font-bold text-bali-gold tracking-wide drop-shadow">
+            Bale Suara
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-bali-sandstone/90 max-w-xl leading-relaxed">
+            Ruang terbuka bergaya bale banjar digital untuk menempelkan pendapat, gagasan, keluh kesah, maupun harapan secara <strong class="text-bali-goldLight font-semibold">100% anonim</strong> tanpa batas.
+          </p>
+        </div>
+
+        <!-- Tombol Utama Tulis Pendapat & Statistik Singkat -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+          <div class="flex items-center gap-4 bg-black/25 border border-bali-gold/30 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+            <div class="text-center">
+              <span id="totalNotesCount" class="block font-bold text-lg text-bali-gold leading-none">0</span>
+              <span class="text-bali-sandstone/80 text-[11px]">Catatan</span>
+            </div>
+            <div class="h-7 w-px bg-bali-gold/25"></div>
+            <div class="text-center">
+              <span id="totalLikesCount" class="block font-bold text-lg text-bali-goldLight leading-none">0</span>
+              <span class="text-bali-sandstone/80 text-[11px]">Apresiasi</span>
+            </div>
+          </div>
+
+          <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-bali-gold to-amber-500 hover:from-amber-400 hover:to-bali-gold text-bali-woodDark font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-amber-950/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+            <i class="fa-solid fa-feather-pointed text-lg"></i>
+            <span>Tempel Pendapat Anonim</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pinggiran Kain Poleng Tradisional Bali -->
+    <div class="poleng-border"></div>
+  </header>
+
+  <!-- BAR KONTROL: PENCARIAN, FILTER WARNA TRI DATU & ACAK POSISI -->
+  <section class="sticky top-0 z-20 bg-[#EAE0CC]/95 backdrop-blur-md border-b border-bali-goldDark/25 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+
+        <!-- Input Pencarian -->
+        <div class="relative flex-1 max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bali-wood/50 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari pendapat, kata kunci, atau samaran..."
+            class="w-full pl-10 pr-9 py-2 rounded-xl bg-white/85 border border-bali-goldDark/30 text-sm text-bali-woodDark placeholder-bali-wood/50 focus:outline-none focus:ring-2 focus:ring-bali-gold focus:border-transparent transition"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-bali-wood/50 hover:text-bali-terracotta text-xs cursor-pointer" title="Hapus pencarian">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Filter Warna Kertas & Tombol Aksi Papan -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+          <!-- Pilihan Filter Warna -->
+          <div class="flex items-center gap-1.5 bg-white/65 px-2.5 py-1.5 rounded-xl border border-bali-goldDark/20 overflow-x-auto">
+            <span class="text-xs font-semibold text-bali-wood/75 mr-1 hidden sm:inline">Warna:</span>
+            <button data-filter-color="all" class="filter-color-btn active px-2.5 py-1 rounded-lg text-xs font-semibold bg-bali-wood text-bali-goldLight transition cursor-pointer">
+              Semua
+            </button>
+            <button data-filter-color="kunyit" class="filter-color-btn w-6 h-6 rounded-full bg-[#FEF08A] border-2 border-amber-400 hover:scale-110 transition cursor-pointer" title="Kuning Kunyit"></button>
+            <button data-filter-color="cream" class="filter-color-btn w-6 h-6 rounded-full bg-[#FFFBEB] border-2 border-stone-300 hover:scale-110 transition cursor-pointer" title="Putih Suci"></button>
+            <button data-filter-color="terracotta" class="filter-color-btn w-6 h-6 rounded-full bg-[#FECACA] border-2 border-red-400 hover:scale-110 transition cursor-pointer" title="Merah Bata"></button>
+            <button data-filter-color="pandan" class="filter-color-btn w-6 h-6 rounded-full bg-[#BBF7D0] border-2 border-emerald-400 hover:scale-110 transition cursor-pointer" title="Hijau Pandan"></button>
+            <button data-filter-color="laut" class="filter-color-btn w-6 h-6 rounded-full bg-[#BAE6FD] border-2 border-sky-400 hover:scale-110 transition cursor-pointer" title="Biru Segara"></button>
+          </div>
+
+          <!-- Tombol Acak Kemiringan & Urutan -->
+          <button id="shuffleBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 hover:bg-white text-bali-woodDark border border-bali-goldDark/30 text-xs font-semibold shadow-sm transition cursor-pointer" title="Acak ulang susunan & kemiringan kertas">
+            <i class="fa-solid fa-shuffle text-bali-goldDark"></i>
+            <span>Acak Papan</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA UTAMA PAPAN STICKY NOTES -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Banner Info Singkat -->
+    <div class="mb-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white/60 border border-bali-goldDark/20 rounded-2xl px-4 py-3 text-xs sm:text-sm text-bali-wood">
+      <div class="flex items-center gap-2.5">
+        <span class="flex-shrink-0 w-7 h-7 rounded-full bg-bali-gold/25 text-bali-goldDark flex items-center justify-center font-bold">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <p>Identitas Anda tidak dilacak. Kirim sebanyak mungkin catatan suara hati Anda dengan bahasa yang saling menghormati.</p>
+      </div>
+      <button id="quickWriteBtn" class="text-bali-terracotta hover:text-bali-woodDark font-bold underline underline-offset-4 whitespace-nowrap cursor-pointer">
+        + Tulis Catatan Baru
+      </button>
+    </div>
+
+    <!-- Grid Sticky Notes -->
+    <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7 items-start">
+      <!-- Sticky notes dirender secara dinamis lewat JavaScript -->
+    </div>
+
+    <!-- Tampilan Kosong Jika Pencarian Tidak Ditemukan -->
+    <div id="emptyState" class="hidden text-center py-16 px-4">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-bali-wood/10 text-bali-goldDark mb-4">
+        <i class="fa-regular fa-note-sticky text-4xl"></i>
+      </div>
+      <h3 class="font-bali text-xl font-bold text-bali-woodDark">Belum Ada Catatan yang Cocok</h3>
+      <p class="text-sm text-bali-wood/75 mt-1 max-w-md mx-auto">
+        Coba ubah kata kunci pencarian atau filter warna, atau jadilah yang pertama menempelkan pendapat untuk topik ini!
+      </p>
+      <button id="resetFilterBtn" class="mt-4 px-5 py-2.5 rounded-xl bg-bali-wood text-bali-goldLight text-sm font-semibold hover:bg-bali-woodDark transition cursor-pointer">
+        Tampilkan Semua Catatan
+      </button>
+    </div>
+  </main>
+
+  <!-- FOOTER DENGAN SENTUHAN BALI -->
+  <footer class="mt-12 bg-bali-woodDark text-bali-sandstone/80 border-t-4 border-bali-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="text-bali-gold font-bali font-bold text-base">Bale Suara</span>
+        <span>—</span>
+        <span>Menyama Braya dalam Ruang Pendapat Bebas & Anonim</span>
+      </div>
+      <div class="text-bali-sandstone/60 text-xs">
+        Catatan tersimpan otomatis di peramban Anda • Tanpa batas pengiriman
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FORM KIRIM PENDAPAT ANONIM -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-opacity">
+    <div class="bg-[#FAF6EE] border-2 border-bali-gold rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all">
+
+      <!-- Header Modal -->
+      <div class="bali-header-bg px-6 py-4 flex items-center justify-between text-bali-cream">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-scroll text-bali-gold text-lg"></i>
+          <h2 class="font-bali text-lg sm:text-xl font-bold text-bali-gold">Tulis Pendapat Anonim</h2>
+        </div>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-bali-cream transition cursor-pointer" aria-label="Tutup modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="poleng-border"></div>
+
+      <!-- Form Pendapat -->
+      <form id="noteForm" class="p-6 space-y-4">
+
+        <!-- Input Pesan Utama -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="noteMessage" class="block text-sm font-bold text-bali-woodDark">
+              Isi Pendapat / Pesan Anda <span class="text-bali-terracotta">*</span>
+            </label>
+            <span id="charCounter" class="text-xs text-bali-wood/60 font-medium">0 / 320 karakter</span>
+          </div>
+          <textarea
+            id="noteMessage"
+            rows="4"
+            maxlength="320"
+            required
+            placeholder="Tuliskan pendapat, ide, apresiasi, atau unek-unek Anda secara bebas di sini..."
+            class="w-full p-3.5 rounded-2xl bg-white border border-bali-goldDark/35 font-note text-xl text-bali-woodDark placeholder-bali-wood/40 focus:outline-none focus:ring-2 focus:ring-bali-gold resize-none shadow-inner"
+          ></textarea>
+        </div>
+
+        <!-- Nama Samaran Opsional dengan Generator Cepat -->
+        <div>
+          <label for="noteAlias" class="block text-sm font-bold text-bali-woodDark mb-1.5">
+            Nama Samaran <span class="font-normal text-bali-wood/60">(Opsional)</span>
+          </label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="noteAlias"
+              maxlength="28"
+              placeholder="Kosongkan untuk 'Anonim'"
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-bali-goldDark/35 text-sm text-bali-woodDark focus:outline-none focus:ring-2 focus:ring-bali-gold"
+            />
+            <button type="button" id="randomAliasBtn" class="px-3.5 py-2.5 rounded-xl bg-bali-sandstone hover:bg-bali-gold/30 text-bali-woodDark border border-bali-goldDark/30 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Buat nama samaran bernuansa Bali">
+              <i class="fa-solid fa-wand-magic-sparkles text-bali-goldDark"></i>
+              <span>Acak Samaran</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pilihan Warna Kertas & Cap Ornamen Bali -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <!-- Warna Kertas -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-bali-wood/75 mb-2">Warna Kertas</span>
+            <div class="flex items-center gap-2.5" id="colorPickerGroup">
+              <label class="cursor-pointer"><input type="radio" name="noteColor" value="kunyit" class="sr-only peer" checked><span class="block w-8 h-8 rounded-full bg-[#FEF08A] border-2 border-amber-400 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-bali-woodDark transition transform hover:scale-110" title="Kuning Kunyit"></span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteColor" value="cream" class="sr-only peer"><span class="block w-8 h-8 rounded-full bg-[#FFFBEB] border-2 border-stone-300 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-bali-woodDark transition transform hover:scale-110" title="Putih Suci"></span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteColor" value="terracotta" class="sr-only peer"><span class="block w-8 h-8 rounded-full bg-[#FECACA] border-2 border-red-400 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-bali-woodDark transition transform hover:scale-110" title="Merah Bata"></span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteColor" value="pandan" class="sr-only peer"><span class="block w-8 h-8 rounded-full bg-[#BBF7D0] border-2 border-emerald-400 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-bali-woodDark transition transform hover:scale-110" title="Hijau Pandan"></span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteColor" value="laut" class="sr-only peer"><span class="block w-8 h-8 rounded-full bg-[#BAE6FD] border-2 border-sky-400 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-bali-woodDark transition transform hover:scale-110" title="Biru Segara"></span></label>
+            </div>
+          </div>
+
+          <!-- Cap Ornamen Bali -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-bali-wood/75 mb-2">Cap Ornamen Bali</span>
+            <div class="flex items-center gap-2" id="stampPickerGroup">
+              <label class="cursor-pointer"><input type="radio" name="noteStamp" value="jepun" class="sr-only peer" checked><span class="w-9 h-9 rounded-xl bg-white border border-bali-goldDark/30 flex items-center justify-center text-base peer-checked:bg-bali-gold/25 peer-checked:border-bali-goldDark transition" title="Bunga Jepun / Kamboja">🌼</span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteStamp" value="candi" class="sr-only peer"><span class="w-9 h-9 rounded-xl bg-white border border-bali-goldDark/30 flex items-center justify-center text-base peer-checked:bg-bali-gold/25 peer-checked:border-bali-goldDark transition" title="Pura / Candi">🛕</span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteStamp" value="ombak" class="sr-only peer"><span class="w-9 h-9 rounded-xl bg-white border border-bali-goldDark/30 flex items-center justify-center text-base peer-checked:bg-bali-gold/25 peer-checked:border-bali-goldDark transition" title="Segara / Ombak">🌊</span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteStamp" value="lontar" class="sr-only peer"><span class="w-9 h-9 rounded-xl bg-white border border-bali-goldDark/30 flex items-center justify-center text-base peer-checked:bg-bali-gold/25 peer-checked:border-bali-goldDark transition" title="Daun Lontar">🌿</span></label>
+              <label class="cursor-pointer"><input type="radio" name="noteStamp" value="lentera" class="sr-only peer"><span class="w-9 h-9 rounded-xl bg-white border border-bali-goldDark/30 flex items-center justify-center text-base peer-checked:bg-bali-gold/25 peer-checked:border-bali-goldDark transition" title="Pelita / Damar">🪔</span></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Kirim -->
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-bali-goldDark/15">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-bali-wood hover:bg-bali-wood/10 transition cursor-pointer">Batal</button>
+          <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-bali-wood to-bali-woodDark hover:from-bali-woodDark hover:to-black text-bali-goldLight font-bold text-sm shadow-md transition cursor-pointer">
+            <i class="fa-solid fa-paper-plane text-bali-gold"></i>
+            <span>Tempel ke Papan</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI HALUS (PENGGANTI ALERT) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * Bale Suara - Aplikasi Papan Pendapat Anonim dengan Estetika Bali
+     * Fitur: Pengiriman tanpa batas, penyimpanan lokal, filter warna, pencarian,
+     * apresiasi (suka), acak tata letak, dan nama samaran bernuansa Bali.
+     */
+
+    const STORAGE_KEY = 'bale_suara_bali_notes_v1';
+    const LIKED_KEY = 'bale_suara_bali_liked_v1';
+
+    // Daftar nama samaran bernuansa Bali
+    const BALI_ALIASES = [
+      'Warga Banjar', 'Pengembara Sanur', 'Penikmat Senja Uluwatu',
+      'Krama Anonim', 'Bisikan Angin Kintamani', 'Pencari Kopi Pupuan',
+      'Pejalan Kaki Ubud', 'Rama-rama Taman', 'Suara dari Sudut Bale',
+      'Penjaga Lontar', 'Senandung Gamelan', 'Anak Pantai Kuta'
+    ];
+
+    // Konfigurasi palet warna kertas sticky notes
+    const COLOR_STYLES = {
+      kunyit: { bg: 'bg-[#FEF08A]', border: 'border-amber-300/80', badge: 'bg-amber-500/15 text-amber-900', label: 'Kuning Kunyit' },
+      cream: { bg: 'bg-[#FFFBEB]', border: 'border-stone-300/80', badge: 'bg-stone-500/15 text-stone-800', label: 'Putih Suci' },
+      terracotta: { bg: 'bg-[#FECACA]', border: 'border-red-300/80', badge: 'bg-red-500/15 text-red-900', label: 'Merah Bata' },
+      pandan: { bg: 'bg-[#BBF7D0]', border: 'border-emerald-300/80', badge: 'bg-emerald-600/15 text-emerald-900', label: 'Hijau Pandan' },
+      laut: { bg: 'bg-[#BAE6FD]', border: 'border-sky-300/80', badge: 'bg-sky-600/15 text-sky-900', label: 'Biru Segara' }
+    };
+
+    // Konfigurasi cap ornamen Bali
+    const STAMP_ICONS = { jepun: '🌼', candi: '🛕', ombak: '🌊', lontar: '🌿', lentera: '🪔' };
+
+    // Catatan contoh awal agar papan langsung hidup saat pertama dibuka
+    const INITIAL_NOTES = [
+      { id: 'note-1', message: 'Semoga ruang publik dan trotoar di Denpasar makin ramah bagi pejalan kaki dan pesepeda, terutama saat sore hari menjelang matahari terbenam.', alias: 'Pejalan Kaki Renon', color: 'kunyit', stamp: 'jepun', likes: 18, rotation: -1.8, createdAt: Date.now() - 1000 * 60 * 60 * 5 },
+      { id: 'note-2', message: 'Terima kasih untuk siapa pun yang selalu merapikan canang dan menjaga kebersihan gang kecil kita setiap pagi. Hal sederhana tapi bikin hati adem.', alias: 'Warga Banjar', color: 'cream', stamp: 'candi', likes: 27, rotation: 1.5, createdAt: Date.now() - 1000 * 60 * 60 * 4 },
+      { id: 'note-3', message: 'Kadang kita terlalu sibuk mengejar target sampai lupa duduk sebentar menyeruput kopi Bali hangat sambil mendengarkan suara hujan.', alias: 'Penikmat Senja', color: 'pandan', stamp: 'lontar', likes: 14, rotation: -1.1, createdAt: Date.now() - 1000 * 60 * 60 * 3 },
+      { id: 'note-4', message: 'Usul: perbanyak tempat pemilahan sampah organik dan plastik di area pantai agar laut kita tetap biru dan bersih untuk generasi mendatang.', alias: 'Penjaga Segara', color: 'laut', stamp: 'ombak', likes: 31, rotation: 2.1, createdAt: Date.now() - 1000 * 60 * 60 * 2 },
+      { id: 'note-5', message: 'Tidak apa-apa kalau hari ini langkahmu terasa pelan. Yang penting tetap bergerak maju dan tidak menyerah pada keadaan. Semangat!', alias: 'Anonim', color: 'terracotta', stamp: 'lentera', likes: 22, rotation: -2.2, createdAt: Date.now() - 1000 * 60 * 45 },
+      { id: 'note-6', message: 'Senang sekali melihat anak-anak muda masih antusias belajar menabuh gamelan dan menari di balai banjar setiap akhir pekan.', alias: 'Senandung Gamelan', color: 'kunyit', stamp: 'candi', likes: 19, rotation: 1.2, createdAt: Date.now() - 1000 * 60 * 20 }
+    ];
+
+    // State Aplikasi
+    let notes = [];
+    let likedIds = new Set();
+    let activeColorFilter = 'all';
+    let searchQuery = '';
+
+    // Referensi Elemen DOM
+    const notesGrid = document.getElementById('notesGrid');
+    const emptyState = document.getElementById('emptyState');
+    const totalNotesCount = document.getElementById('totalNotesCount');
+    const totalLikesCount = document.getElementById('totalLikesCount');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const noteModal = document.getElementById('noteModal');
+    const noteForm = document.getElementById('noteForm');
+    const noteMessage = document.getElementById('noteMessage');
+    const noteAlias = document.getElementById('noteAlias');
+    const charCounter = document.getElementById('charCounter');
+
+    // Inisialisasi Data dari localStorage
+    function loadData() {
+      try {
+        const savedNotes = localStorage.getItem(STORAGE_KEY);
+        if (savedNotes) {
+          notes = JSON.parse(savedNotes);
+        } else {
+          notes = [...INITIAL_NOTES];
+          saveNotes();
+        }
+
+        const savedLikes = localStorage.getItem(LIKED_KEY);
+        if (savedLikes) likedIds = new Set(JSON.parse(savedLikes));
+      } catch (err) {
+        console.error('Gagal memuat penyimpanan lokal:', err);
+        notes = [...INITIAL_NOTES];
+      }
+    }
+
+    function saveNotes() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); }
+      catch (err) { console.error('Gagal menyimpan catatan:', err); }
+    }
+
+    function saveLikes() {
+      try { localStorage.setItem(LIKED_KEY, JSON.stringify([...likedIds])); }
+      catch (err) { console.error('Gagal menyimpan data apresiasi:', err); }
+    }
+
+    function formatRelativeTime(timestamp) {
+      const diffSeconds = Math.floor((Date.now() - timestamp) / 1000);
+      if (diffSeconds < 60) return 'Baru saja';
+      const diffMinutes = Math.floor(diffSeconds / 60);
+      if (diffMinutes < 60) return `${diffMinutes} menit lalu`;
+      const diffHours = Math.floor(diffMinutes / 60);
+      if (diffHours < 24) return `${diffHours} jam lalu`;
+      const diffDays = Math.floor(diffHours / 24);
+      if (diffDays < 30) return `${diffDays} hari lalu`;
+      return new Date(timestamp).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function getRandomRotation() { return Number(((Math.random() * 5) - 2.5).toFixed(2)); }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function updateStats() {
+      totalNotesCount.textContent = notes.length;
+      totalLikesCount.textContent = notes.reduce((acc, item) => acc + (item.likes || 0), 0);
+    }
+
+    function renderNotes(animateFirst = false) {
+      updateStats();
+
+      const filtered = notes.filter((note) => {
+        const matchesColor = activeColorFilter === 'all' || note.color === activeColorFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q || note.message.toLowerCase().includes(q) || note.alias.toLowerCase().includes(q);
+        return matchesColor && matchesQuery;
+      });
+
+      notesGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((note, index) => {
+        const style = COLOR_STYLES[note.color] || COLOR_STYLES.kunyit;
+        const stamp = STAMP_ICONS[note.stamp] || '🌼';
+        const isLiked = likedIds.has(note.id);
+        const rotation = note.rotation ?? 0;
+
+        const card = document.createElement('article');
+        card.className = `sticky-note ${style.bg} ${style.border} border rounded-2xl p-5 pt-6 flex flex-col justify-between min-h-[220px] ${animateFirst && index === 0 ? 'animate-note-in' : ''}`;
+        card.style.transform = `rotate(${rotation}deg)`;
+
+        card.innerHTML = `
+          <div class="bali-tape" aria-hidden="true"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full ${style.badge}">
+                <span aria-hidden="true">${stamp}</span>
+                <span class="truncate max-w-[140px]">${escapeHTML(note.alias)}</span>
+              </span>
+              <span class="text-[11px] font-medium text-bali-wood/60 whitespace-nowrap">${formatRelativeTime(note.createdAt)}</span>
+            </div>
+            <p class="font-note text-[21px] leading-snug text-bali-woodDark break-words whitespace-pre-line">“${escapeHTML(note.message)}”</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-bali-woodDark/10 flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-bali-wood/45">#BaleSuara</span>
+            <button type="button" data-like-id="${note.id}" class="like-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${isLiked ? 'bg-bali-terracotta text-white shadow-sm' : 'bg-white/70 hover:bg-white text-bali-woodDark border border-bali-woodDark/15'}" title="Beri apresiasi untuk pendapat ini">
+              <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart ${isLiked ? 'text-amber-200' : 'text-bali-terracotta'}"></i>
+              <span>${note.likes || 0}</span>
+            </button>
+          </div>`;
+
+        notesGrid.appendChild(card);
+      });
+    }
+
+    function showToast(text) {
+      const toast = document.createElement('div');
+      toast.className = 'bg-bali-woodDark text-bali-goldLight border border-bali-gold px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-bali-gold"></i><span>${escapeHTML(text)}</span>`;
+      const container = document.getElementById('toastContainer');
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openModal() {
+      noteModal.classList.remove('hidden');
+      noteModal.classList.add('flex');
+      setTimeout(() => noteMessage.focus(), 100);
+    }
+
+    function closeModal() {
+      noteModal.classList.add('hidden');
+      noteModal.classList.remove('flex');
+    }
+
+    document.getElementById('openModalBtn').addEventListener('click', openModal);
+    document.getElementById('quickWriteBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+    noteModal.addEventListener('click', (e) => { if (e.target === noteModal) closeModal(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !noteModal.classList.contains('hidden')) closeModal();
+    });
+
+    noteMessage.addEventListener('input', () => { charCounter.textContent = `${noteMessage.value.length} / 320 karakter`; });
+
+    document.getElementById('randomAliasBtn').addEventListener('click', () => {
+      noteAlias.value = BALI_ALIASES[Math.floor(Math.random() * BALI_ALIASES.length)];
+    });
+
+    noteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawMessage = noteMessage.value.trim();
+      if (!rawMessage) return;
+
+      const rawAlias = noteAlias.value.trim() || 'Anonim';
+      const selectedColor = document.querySelector('input[name="noteColor"]:checked')?.value || 'kunyit';
+      const selectedStamp = document.querySelector('input[name="noteStamp"]:checked')?.value || 'jepun';
+
+      const newNote = {
+        id: 'note-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
+        message: rawMessage,
+        alias: rawAlias,
+        color: selectedColor,
+        stamp: selectedStamp,
+        likes: 0,
+        rotation: getRandomRotation(),
+        createdAt: Date.now()
+      };
+
+      notes.unshift(newNote);
+      saveNotes();
+
+      if (activeColorFilter !== 'all' && activeColorFilter !== selectedColor) {
+        activeColorFilter = 'all';
+        updateFilterButtonsUI();
+      }
+
+      renderNotes(true);
+      noteForm.reset();
+      charCounter.textContent = '0 / 320 karakter';
+      closeModal();
+      showToast('Pendapat anonim Anda berhasil ditempel ke papan!');
+    });
+
+    notesGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.like-btn');
+      if (!btn) return;
+
+      const noteId = btn.getAttribute('data-like-id');
+      const targetNote = notes.find((n) => n.id === noteId);
+      if (!targetNote) return;
+
+      if (likedIds.has(noteId)) {
+        likedIds.delete(noteId);
+        targetNote.likes = Math.max(0, (targetNote.likes || 1) - 1);
+      } else {
+        likedIds.add(noteId);
+        targetNote.likes = (targetNote.likes || 0) + 1;
+      }
+
+      saveNotes();
+      saveLikes();
+      renderNotes(false);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderNotes(false);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderNotes(false);
+    });
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll('.filter-color-btn').forEach((btn) => {
+        const color = btn.getAttribute('data-filter-color');
+        if (color === activeColorFilter) btn.classList.add('ring-2', 'ring-offset-2', 'ring-bali-woodDark');
+        else btn.classList.remove('ring-2', 'ring-offset-2', 'ring-bali-woodDark');
+      });
+    }
+
+    document.querySelectorAll('.filter-color-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeColorFilter = btn.getAttribute('data-filter-color');
+        updateFilterButtonsUI();
+        renderNotes(false);
+      });
+    });
+
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      for (let i = notes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [notes[i], notes[j]] = [notes[j], notes[i]];
+      }
+      notes.forEach((n) => { n.rotation = getRandomRotation(); });
+      saveNotes();
+      renderNotes(false);
+      showToast('Susunan sticky notes di papan telah diacak ulang!');
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      activeColorFilter = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      updateFilterButtonsUI();
+      renderNotes(false);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      updateFilterButtonsUI();
+      renderNotes(false);
+    });
+  </script>
+</body>
+</html>
